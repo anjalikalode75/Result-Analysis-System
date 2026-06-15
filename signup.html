@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up • ResultPro</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h2>Create Account</h2>
+      <p class="sub">Join ResultPro today</p>
+      <form id="signupForm">
+        <div class="form-group"><label>Full Name</label><input name="name" required /></div>
+        <div class="form-group"><label>Email</label><input type="email" name="email" required /></div>
+        <div class="form-group"><label>Password</label><input type="password" name="password" required minlength="6" /></div>
+        <!--
+          🔒 CHANGED: Removed the "Register as" role selector.
+          All public sign-ups are now forced to role = "student" inside auth.js.
+          The admin account is predefined and cannot be created from this form.
+        -->
+        <button class="btn" type="submit" id="submitBtn">Sign Up</button>
+      </form>
+      <div class="links">
+        Already have account? <a href="login.html">Login</a><br /><br />
+        <a href="index.html">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { signup, redirectByRole } from './js/auth.js';
+    import { toast } from './js/ui.js';
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true; btn.textContent = 'Creating...';
+      const f = e.target;
+      try {
+        // 🔒 CHANGED: role is no longer read from the form. signup() always assigns "student".
+        await signup(f.name.value, f.email.value, f.password.value);
+        toast('Account created', 'success');
+        setTimeout(() => redirectByRole('student'), 800);
+      } catch (err) {
+        toast(err.message, 'error');
+        btn.disabled = false; btn.textContent = 'Sign Up';
+      }
+    });
+  </script>
+</body>
+</html>

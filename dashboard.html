@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard • ResultPro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">📊 ResultPro</div>
+      <nav>
+        <a href="dashboard.html" class="active">📈 Dashboard</a>
+        <a href="students.html">👥 Students</a>
+        <a href="results.html">📝 Results</a>
+        <a href="analytics.html">📊 Analytics</a>
+        <a href="profile.html">👤 Profile</a>
+      </nav>
+      <button class="btn btn-danger logout" id="logoutBtn">Logout</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="sidebar-toggle">☰</button>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="right">
+          <button class="theme-toggle" id="themeToggle">🌓</button>
+          <div class="user-chip">
+            <div class="avatar" id="userInitial">A</div>
+            <span id="userName">Admin</span>
+            <span class="badge admin">ADMIN</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><div class="label">Total Students</div><div class="value" id="stTotal">0</div><div class="icon">👥</div></div>
+        <div class="stat-card"><div class="label">Total Subjects</div><div class="value" id="stSubjects">0</div><div class="icon">📚</div></div>
+        <div class="stat-card"><div class="label">Pass Percentage</div><div class="value" id="stPass">0%</div><div class="icon">✅</div></div>
+        <div class="stat-card"><div class="label">Failed Students</div><div class="value" id="stFail">0</div><div class="icon">❌</div></div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3>Average Marks per Subject</h3>
+          <canvas id="subjectChart" width="700" height="300"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Pass vs Fail</h3>
+          <canvas id="passChart" width="300" height="300"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

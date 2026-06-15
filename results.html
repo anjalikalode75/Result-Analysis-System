@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Results • ResultPro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">📊 ResultPro</div>
+      <nav>
+        <a href="dashboard.html">📈 Dashboard</a>
+        <a href="students.html">👥 Students</a>
+        <a href="results.html" class="active">📝 Results</a>
+        <a href="analytics.html">📊 Analytics</a>
+        <a href="profile.html">👤 Profile</a>
+      </nav>
+      <button class="btn btn-danger logout" id="logoutBtn">Logout</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="sidebar-toggle">☰</button>
+          <h1>Results</h1>
+        </div>
+        <div class="right">
+          <button class="theme-toggle" id="themeToggle">🌓</button>
+          <div class="user-chip">
+            <div class="avatar" id="userInitial">A</div>
+            <span id="userName">Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-toolbar">
+          <input id="searchInput" placeholder="🔍 Search by student name or roll no" />
+          <button class="btn" id="addBtn">+ Add Result</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Roll No</th><th>Student</th><th>Semester</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="resultsBody"><tr><td colspan="6"><div class="loader"></div></td></tr></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3 id="modalTitle">Add Result</h3>
+      <form id="resultForm">
+        <div class="form-group">
+          <label>Student</label>
+          <select id="studentSel" required></select>
+        </div>
+        <div class="form-group">
+          <label>Semester</label>
+          <select name="semester" required>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+          </select>
+        </div>
+        <label>Subjects</label>
+        <div id="subjectsContainer" style="margin-top:8px"></div>
+        <button type="button" class="btn btn-sm btn-outline" id="addSubjectBtn" style="margin-top:4px">+ Add Subject</button>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/results.js"></script>
+</body>
+</html>

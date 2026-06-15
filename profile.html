@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile • ResultPro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">📊 ResultPro</div>
+      <nav>
+        <a href="profile.html" class="active">👤 My Profile</a>
+      </nav>
+      <button class="btn btn-danger logout" id="logoutBtn">Logout</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="sidebar-toggle">☰</button>
+          <h1>Student Portal</h1>
+        </div>
+        <div class="right">
+          <button class="theme-toggle" id="themeToggle">🌓</button>
+          <div class="user-chip">
+            <div class="avatar" id="userInitial">S</div>
+            <span id="stuName">Student</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card" style="margin-bottom:24px">
+        <h3>Profile Information</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:12px">
+          <div><strong>Email:</strong><br /><span id="stuEmail">-</span></div>
+          <div><strong>Role:</strong><br /><span class="badge student" id="stuRole">student</span></div>
+          <div><strong>Roll No:</strong><br /><span id="stuRoll">-</span></div>
+          <div><strong>Course:</strong><br /><span id="stuCourse">-</span></div>
+        </div>
+      </div>
+
+      <h2 style="margin-bottom:16px">My Results</h2>
+      <div id="resultsArea"><div class="loader"></div></div>
+    </main>
+  </div>
+
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students • ResultPro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">📊 ResultPro</div>
+      <nav>
+        <a href="dashboard.html">📈 Dashboard</a>
+        <a href="students.html" class="active">👥 Students</a>
+        <a href="results.html">📝 Results</a>
+        <a href="analytics.html">📊 Analytics</a>
+        <a href="profile.html">👤 Profile</a>
+      </nav>
+      <button class="btn btn-danger logout" id="logoutBtn">Logout</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="sidebar-toggle">☰</button>
+          <h1>Students</h1>
+        </div>
+        <div class="right">
+          <button class="theme-toggle" id="themeToggle">🌓</button>
+          <div class="user-chip">
+            <div class="avatar" id="userInitial">A</div>
+            <span id="userName">Admin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-toolbar">
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <input id="searchInput" placeholder="🔍 Search by name or roll no" />
+            <select id="courseFilter">
+              <option value="">All Courses</option>
+              <option>BCA</option><option>BBA</option><option>B.Tech</option>
+              <option>MCA</option><option>MBA</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-outline" id="exportBtn">Export CSV</button>
+            <button class="btn" id="addBtn">+ Add Student</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Roll No</th><th>Name</th><th>Email</th><th>Course</th><th>Semester</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="studentsBody"><tr><td colspan="6"><div class="loader"></div></td></tr></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3 id="modalTitle">Add Student</h3>
+      <form id="studentForm">
+        <div class="form-group"><label>Roll No</label><input name="rollNo" required /></div>
+        <div class="form-group"><label>Name</label><input name="name" required /></div>
+        <div class="form-group"><label>Email</label><input type="email" name="email" required /></div>
+        <div class="form-group"><label>Course</label>
+          <select name="course" required>
+            <option>BCA</option><option>BBA</option><option>B.Tech</option>
+            <option>MCA</option><option>MBA</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Semester</label>
+          <select name="semester" required>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/students.js"></script>
+</body>
+</html>
